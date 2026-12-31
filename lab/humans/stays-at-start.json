@@ -1,0 +1,13 @@
+{
+  "about": "Stays at the party start for the whole run.",
+  "steps": [
+    {
+      "when": {
+        "atMs": 0
+      },
+      "do": {
+        "standAt": "start"
+      }
+    }
+  ]
+}

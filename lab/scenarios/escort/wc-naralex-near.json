@@ -1,0 +1,94 @@
+{
+  "about": "Disciple of Naralex (18675) escort, staged: the four Fang lords' instance data is set DONE so DC gossips the Disciple from 2 yd and starts his escort while the tank is pinned at his spawn. Public DC scans 80 yd for the escortee; Core keeps an instance escort while any group member is within 120 yd. Near control: as hold, but the tank is released at 60 yd, inside both scans. Both revisions must follow him the same way.",
+  "schema": 1,
+  "geometry": {
+    "map": 43,
+    "dungeon": "wc",
+    "heroic": false,
+    "region": {
+      "center": [
+        -134.97,
+        125.4,
+        -78.09
+      ],
+      "radius": 150.0
+    },
+    "objective": 1325400066,
+    "objectiveName": "Escort the Disciple of Naralex (roster objective 2)"
+  },
+  "actors": {
+    "native": {
+      "packs": {
+        "target": [
+          18675
+        ]
+      }
+    }
+  },
+  "party": {
+    "comp": "warrior-tank,priest,mage,rogue,shaman",
+    "level": 22,
+    "start": [
+      -132.5,
+      125.4,
+      -78.09,
+      3.14
+    ],
+    "react": "fast",
+    "human": {
+      "slot": 3,
+      "script": "humans/follows-escortee",
+      "leads": false
+    }
+  },
+  "injections": [
+    {
+      "when": {
+        "atMs": 0
+      },
+      "do": {
+        "instanceData": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "label": "open-naralex-event"
+    },
+    {
+      "when": {
+        "atMs": 0
+      },
+      "do": {
+        "pin": "tank"
+      },
+      "label": "pin-tank-at-disciple"
+    },
+    {
+      "when": {
+        "predicate": "tankDistToPack >= 60"
+      },
+      "do": {
+        "unpin": "tank"
+      },
+      "label": "release-at-60"
+    }
+  ],
+  "goal": {
+    "kill": "pack:target",
+    "timeoutS": 150
+  }
+}

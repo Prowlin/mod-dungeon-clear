@@ -1,0 +1,14 @@
+{
+  "about": "Keeps an escort alive: follows the scenario's target pack (the escortee) at 3 yd.",
+  "steps": [
+    {
+      "when": {
+        "atMs": 0
+      },
+      "do": {
+        "follow": "pack:target",
+        "dist": 3
+      }
+    }
+  ]
+}
