@@ -44,6 +44,15 @@ namespace
     // change the navmesh: a "wall here" what-if for LOS only.
     constexpr uint32 kLosBlockerEntry = 18972;
     constexpr uint32 kLosBlockerLifeS = 600;
+
+    // Lifts a pin. Rooting stops a unit before its waypoint generator sees the
+    // stall, so a patrol pinned between two waypoints would stay put after the
+    // root clears unless its path is resumed.
+    void Unpin(Unit* u)
+    {
+        u->SetControlled(false, UNIT_STATE_ROOT);
+        u->ResumeMovement();
+    }
 }
 
 // ================================================================ injector
@@ -245,7 +254,7 @@ DcLabInjector::~DcLabInjector()
         if (!u && tank)
             u = tank->GetMap()->GetCreature(g);
         if (u)
-            u->SetControlled(false, UNIT_STATE_ROOT);
+            Unpin(u);
     }
 }
 
@@ -493,11 +502,16 @@ void DcLabInjector::Fire(std::size_t idx)
         bool const pin = op == "pin";
         for (Unit* u : Resolve(_job, a[op].AsString()))
         {
-            u->SetControlled(pin, UNIT_STATE_ROOT);
             if (pin)
+            {
+                u->SetControlled(true, UNIT_STATE_ROOT);
                 _pinned.push_back(u->GetGUID());
+            }
             else
+            {
+                Unpin(u);
                 _pinned.erase(std::remove(_pinned.begin(), _pinned.end(), u->GetGUID()), _pinned.end());
+            }
             first = first ? first : u->GetGUID().GetRawValue();
         }
     }
